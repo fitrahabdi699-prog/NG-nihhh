@@ -1,0 +1,6 @@
+# SEO NG Nonton (Vercel)
+Deploy folder ini di Vercel. Set Environment Variable `TMDB_API_KEY` (API key v3 TMDB) di Project Settings > Environment Variables, lalu redeploy. Domain canonical saat ini https://nontongratis.vercel.app; bila domain berubah, ganti di index.html, robots.txt, api/film.js, api/sitemap.js dan sitemap-static.xml.
+
+Halaman /film/ID-judul dan /series/ID-judul dirender di server dan membuka detail di aplikasi. Sitemap /sitemap.xml mencakup beranda dan hingga 100 film serta 100 serial populer dari TMDB, bukan seluruh katalog. Submit sitemap di Google Search Console setelah verifikasi. Tidak ada jaminan indeks atau peringkat. Katalog dapat berubah. Tambah katalog yang berizin sesuai kebutuhan. Kata kunci relevan ada di beranda; meta keywords bukan faktor ranking Google.
+
+API key server SEO memakai environment variable. Aplikasi lama masih memakai key TMDB di app.js dan sumber embed di browser; jangan taruh rahasia di frontend. Untuk menyembunyikan kredensial, pindahkan permintaan yang memerlukan rahasia ke backend dengan autentikasi dan pembatasan akses. View Source tidak bisa diblokir sepenuhnya. Header keamanan dasar bukan pengganti audit. Tidak ada jaminan anti-salin atau bebas bug.
