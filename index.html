@@ -279,12 +279,11 @@
         </div>
       </div>
       <section id="seriesNav" class="series-panel" aria-label="Navigasi series" hidden>
-        <div class="series-panel-head"><strong>Season &amp; Episode</strong><span id="seriesNow" aria-live="polite"></span></div>
-        <div class="series-fields">
-          <label>Season <select id="playerSeasonSelect" aria-label="Pilih season"></select></label>
-          <label>Episode <select id="playerEpisodeSelect" aria-label="Pilih episode"></select></label>
-        </div>
-        <div class="series-actions"><button class="player-opt" id="prevEpisodeBtn">‹ Sebelumnya</button><button class="player-opt" id="nextEpisodeBtn">Berikutnya ›</button></div>
+        <span id="seriesNow" aria-live="polite" hidden></span>
+        <button class="ep-step" id="prevEpisodeBtn" type="button" aria-label="Episode sebelumnya" title="Episode sebelumnya">‹</button>
+        <select id="playerSeasonSelect" aria-label="Pilih season"></select>
+        <select id="playerEpisodeSelect" aria-label="Pilih episode"></select>
+        <button class="ep-step" id="nextEpisodeBtn" type="button" aria-label="Episode berikutnya" title="Episode berikutnya">›</button>
       </section>
       <!-- SOURCE SWITCHER BAR -->
       <div class="source-bar" id="sourceBar">
@@ -296,7 +295,7 @@
         <button id="sourcePrevBtn" hidden></button><button id="sourceNextBtn" hidden></button>
         <button class="player-opt" id="adBtn" onclick="toggleAdblock()"></button>
         <button class="player-opt" onclick="enterLandscapeFullscreen()">Layar penuh</button>
-        <small class="ad-tip">Aplikasi bersifat gratis dan tidak diperjualbelikan. Jika layar penuh tidak berfungsi, aktifkan rotasi otomatis di HP.</small>
+        <small class="ad-tip">Aplikasi bersifat gratis. Kalau error, please disable sandbox: matikan “Blokir iklan” yang aktif.</small>
       </div>
     </div>
   </div>

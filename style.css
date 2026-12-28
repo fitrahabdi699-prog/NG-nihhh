@@ -1385,30 +1385,13 @@ button.see-all{background:none;border:0;cursor:pointer}
 }
 .ad-tip{flex-basis:100%;text-align:center;font-size:11px;color:var(--text2)}
 
-/* Series controls: wrap cleanly on narrow screens */
-#seriesNav { display:flex; gap:10px !important; padding:12px !important; }
-#seriesNav[style*="display: none"], #seriesNav[style*="display:none"] { display:none !important; }
-#seriesNav label { display:flex; align-items:center; gap:7px; font-size:14px; }
-#seriesNav select, #seriesNav button, .season-btn { min-height:42px; border-radius:10px; }
-#seriesNav select { background:#252525; color:#fff; border:1px solid #555; max-width:100%; }
-#seriesNav button:disabled { opacity:.45; cursor:not-allowed; }
 .season-selector { display:flex; flex-wrap:wrap; gap:8px; }
 .episode-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr)); gap:10px; }
 .episode-item { min-width:0; }
 .seo-card-link { color:inherit; text-decoration:none; }
 .seo-card-link:hover { text-decoration:underline; }
-@media(max-width:480px) { #seriesNav label { flex:1 1 140px; } #seriesNav select { flex:1; min-width:0; } #seriesNav button { flex:1 1 120px; } }
 
 /* Responsive series and source controls */
-.series-panel[hidden], .source-bar [hidden] { display:none !important; }
-.series-panel { flex:0 0 auto; padding:12px max(16px,env(safe-area-inset-left)); background:#15151f; color:#fff; border-top:1px solid #30303c; display:grid; gap:10px; }
-.series-panel-head,.series-actions,.series-fields { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
-.series-panel-head { justify-content:space-between; }
-.series-panel-head span { color:#c3b8a0; font-size:12px; }
-.series-fields label { display:flex; flex:1 1 130px; flex-direction:column; gap:4px; color:#d6d6df; font-size:12px; }
-.series-fields select { width:100%; min-height:42px; padding:8px 12px; border-radius:10px; border:1px solid #41414d; background:#242430; color:white; font:inherit; font-size:15px; }
-.series-actions button { flex:1; min-height:42px; }
-.series-actions button:disabled { opacity:.4; cursor:not-allowed; }
 #sourceBar { transform:none; opacity:1; pointer-events:auto; display:flex; flex-wrap:wrap; gap:8px; padding:10px 16px; }
 .source-picker { display:flex; flex-direction:column; gap:6px; width:100%; }
 .source-choices { display:flex; flex-wrap:wrap; gap:7px; }
@@ -1423,7 +1406,6 @@ button.see-all{background:none;border:0;cursor:pointer}
  .player-wrap { justify-content:flex-start !important; overflow-y:auto; gap:0 !important; padding-top:56px; }
  .player-topbar { background:#101018; }
  .player-frame-wrap { flex:0 0 auto !important; }
- .series-panel { padding:10px 12px; }
  #sourceBar { padding:10px 12px 20px; }
  .source-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
  .source-choice { padding:8px 4px; }
@@ -1431,4 +1413,34 @@ button.see-all{background:none;border:0;cursor:pointer}
 #episodeSection .episode-item { text-align:left; color:var(--text); font:inherit; }
 #episodeSection .ep-title, #episodeSection .ep-runtime { display:block; }
 #episodeSection .episode-item:hover { border-color:var(--accent2); }
-#seriesNav { max-height:40vh; overflow-y:auto; }
+
+/* ===== Kontrol player: ringkas & rapi ===== */
+.player-wrap { width:100%; overflow-x:hidden; }
+.player-topbar { gap:10px; }
+.player-topbar-left { flex:1; min-width:0; }
+.player-title { flex:1; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+.player-back, .player-close { flex:0 0 38px; }
+
+.series-panel[hidden], .source-bar [hidden] { display:none !important; }
+.series-panel, #sourceBar { flex:0 0 auto; box-sizing:border-box; width:100%; padding-inline:max(12px, calc((100% - 520px) / 2)); }
+.series-panel { display:grid; grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) 44px; gap:8px; padding-block:10px; background:#111218; }
+.series-panel select, .ep-step { box-sizing:border-box; height:42px; min-width:0; border-radius:10px; border:1px solid #32343f; background:#1c1e27; color:#f4f2ee; }
+.series-panel select { width:100%; padding:0 10px; font:600 13px 'Plus Jakarta Sans',sans-serif; }
+.ep-step { font-size:22px; line-height:1; cursor:pointer; }
+.series-panel :disabled { opacity:.35; cursor:not-allowed; }
+.series-panel :focus-visible { outline:2px solid var(--accent2); outline-offset:1px; }
+
+#sourceBar { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding-block:10px 20px; }
+#sourceBar .source-picker { grid-column:1 / -1; }
+#sourceBar .source-label { color:var(--text2); text-transform:none; letter-spacing:0; font-size:12px; }
+#sourceBar .source-choices { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+#sourceBar .source-choice, #sourceBar .player-opt { height:40px; min-height:0; padding:0 6px; border-radius:10px; font:600 13px 'Plus Jakarta Sans',sans-serif; }
+#sourceBar .ad-tip { grid-column:1 / -1; line-height:1.5; }
+
+/* Layar penuh / HP miring: video penuh, tombol disembunyikan */
+#playerModal:fullscreen .series-panel, #playerModal:fullscreen #sourceBar { display:none !important; }
+@media (orientation:landscape) and (max-height:500px) {
+  #playerModal .series-panel, #playerModal #sourceBar { display:none !important; }
+  #playerModal .player-wrap { height:100dvh !important; padding-top:0; gap:0 !important; }
+  #playerModal .player-frame-wrap { flex:1 !important; aspect-ratio:auto !important; }
+}
