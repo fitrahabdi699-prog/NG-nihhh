@@ -1,0 +1,37 @@
+name: Unzip
+
+on:
+  push:
+    paths:
+      - '*.zip'
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          mkdir -p temp_extract
+
+          for f in *.zip; do
+            [ -f "$f" ] || continue
+            unzip -o "$f" -d temp_extract
+            rm "$f"
+          done
+
+          rm -rf temp_extract/.github
+          cp -a temp_extract/. .
+          rm -rf temp_extract
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract NG Nonton"
+          git push
