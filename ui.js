@@ -374,3 +374,13 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch { /* tanpa trailer */ }
   };
 })();
+
+(() => {
+  const hero = document.getElementById('heroSection');
+  let x = 0;
+  hero.addEventListener('touchstart', e => { x = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', e => {
+    const d = e.changedTouches[0].clientX - x, n = Math.min(heroItems.length, 6);
+    if (Math.abs(d) > 50 && n) goHero((heroIndex + (d < 0 ? 1 : -1) + n) % n);
+  }, { passive: true });
+})();

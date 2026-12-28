@@ -74,3 +74,59 @@ body:has(.modal.open) .x-bottom{display:none}
 .x-tabs button.on{color:#fff;box-shadow:inset 0 -3px var(--red)}
 .x-off{display:none!important}
 @media(max-width:768px){.x-rank b{font-size:76px}.cards-slider .card.x-wide{width:210px}}
+
+/* Rapikan: player, tombol, warna */
+:root{--red:#D9363E;--line:#ffffff1a}
+#playerModal .player-wrap{display:flex;flex-direction:column;width:100%;max-width:1000px;height:100dvh;max-height:100dvh;margin:0 auto;border-radius:0;overflow-y:auto;background:var(--bg)}
+#playerModal .player-frame-wrap{flex:none;width:100%;height:auto;min-height:0;aspect-ratio:16/9;max-height:68dvh}
+#playerModal .player-close,#playerEpisodeSelect{display:none!important}
+#playerModal .player-topbar{flex:none;padding:calc(8px + env(safe-area-inset-top)) 12px 8px}
+#playerModal .series-panel:not([hidden]){display:flex;flex:none;gap:8px;padding:10px 12px;background:none}
+#playerModal .series-panel select{flex:1;min-width:0;height:44px}
+#playerModal .series-panel .ep-step{flex:none;width:52px;height:44px}
+#playerModal #sourceBar{position:static;flex:none;background:none;border:0;padding:4px 12px 12px;transform:none;opacity:1}
+#sourceBar .source-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#sourceBar .source-choice,#sourceBar .player-opt{min-height:40px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:#e4e4e7;font-size:13px}
+#sourceBar .source-choice.active,#sourceBar .source-choice[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+#sourceBar .ad-tip{font-size:12px;color:var(--muted)}
+#playerModal .x-eps{max-height:none;overflow:visible;padding:4px 12px calc(16px + env(safe-area-inset-bottom))}
+.btn-play,.btn-info,.btn-watchlist{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-size:14px}
+.btn-play{box-shadow:none}
+.modal-actions{display:flex;flex-wrap:wrap;gap:8px}
+@media(max-width:768px){
+.nav-links .nav-link.x-link:last-of-type{display:none}
+.hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.hero-actions .btn-play{grid-column:1/-1}
+.x-arrow,.hero-right{display:none}
+.modal-actions>*{flex:1 1 140px}
+}
+@media(orientation:landscape) and (max-height:500px){
+#playerModal .player-wrap{max-width:none}
+#playerModal .player-topbar{position:absolute;z-index:3;padding:6px;background:none}
+#playerModal .player-title{display:none}
+#playerModal .player-frame-wrap{height:100dvh;max-height:100dvh;aspect-ratio:auto}
+}
+/* satu warna aksen, menu HP tidak dobel */
+.logo-mark,.season-btn.active,#episodeSection .season-btn.active,.ep-num,.page-btn.active{background:var(--red)!important;color:#fff!important;box-shadow:none!important}
+.logo-ng{background:none!important;-webkit-text-fill-color:var(--red);color:var(--red)}
+.hero-eyebrow{color:var(--muted)}.eyebrow-dot{background:var(--red);box-shadow:none}
+@media(max-width:768px){
+.navbar .nav-inner .nav-links{position:static!important;display:flex!important;inset:auto!important;width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin-left:auto;backdrop-filter:none!important}
+.navbar .nav-inner .nav-links .nav-link:not(.x-link),.navbar .nav-inner .nav-links .nav-link.x-link~.x-link{display:none!important}
+.navbar .nav-inner .nav-links .x-link{display:inline-flex!important;flex:none;align-items:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:99px;font-size:12px}
+.navbar .nav-inner.search-open .nav-links{display:none!important}
+#categoryPage .filter-bar{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+#categoryPage .filter-select-wrap{min-width:0}
+#categoryPage .filter-select-wrap select{width:100%}
+}
+[hidden]{display:none!important}
+.search-btn{background:var(--red)!important;color:#fff!important}
+.search-wrap:focus-within{border-color:var(--red)!important;box-shadow:none!important}
+#searchPage .filter-bar{padding:0 16px 14px}
+@media(max-width:768px){
+#categoryPage .filter-bar,#searchPage .filter-bar{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px;width:100%}
+.filter-bar .filter-select-wrap{min-width:0!important;width:auto!important}
+.filter-bar select{width:100%;min-width:0}
+}
+#playerModal.open{background:var(--bg)}
+.nav-link::after,.indicator.active{background:var(--red)!important}
