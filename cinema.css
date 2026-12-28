@@ -130,3 +130,13 @@ body:has(.modal.open) .x-bottom{display:none}
 }
 #playerModal.open{background:var(--bg)}
 .nav-link::after,.indicator.active{background:var(--red)!important}
+.x-strip{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;margin:16px clamp(16px,4vw,56px) 28px;padding:16px 20px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.x-strip img{width:64px;height:64px;object-fit:contain;mix-blend-mode:lighten}
+.x-who strong{display:block;font-size:17px;letter-spacing:-.01em}
+.x-who span{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:var(--muted)}
+.x-contact{display:flex;gap:8px}
+.x-contact a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:10px;border:1px solid #ffffff2b;color:#fff;font-size:14px;font-weight:600;text-decoration:none;transition:background .2s}
+.x-contact a:hover{background:#ffffff14}
+.x-contact a.x-main{background:var(--red);border-color:var(--red)}
+.x-contact a.x-main:hover{filter:brightness(1.1)}
+@media(max-width:768px){.x-strip{grid-template-columns:auto 1fr;gap:14px;padding:14px}.x-strip img{width:52px;height:52px}.x-contact{grid-column:1/-1}.x-contact a{flex:1}}
