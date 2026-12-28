@@ -6,6 +6,8 @@ const allowed = [
  /^\/movie\/(top_rated|now_playing)$/,
  /^\/(movie|tv)\/[1-9]\d{0,9}$/,
  /^\/(movie|tv)\/[1-9]\d{0,9}\/credits$/,
+ /^\/(movie|tv)\/[1-9]\d{0,9}\/recommendations$/,
+ /^\/(movie|tv)\/[1-9]\d{0,9}\/(videos|images)$/,
  /^\/tv\/[1-9]\d{0,9}\/season\/\d{1,4}$/,
  /^\/discover\/(movie|tv)$/,
  /^\/search\/multi$/
@@ -16,7 +18,7 @@ module.exports = async (req,res) => {
  if(req.method !== 'GET') return res.status(405).json({error:'Method not allowed'});
  const {path,...params}=req.query;
  if(typeof path !== 'string' || !allowed.some(re=>re.test(path))) return res.status(400).json({error:'Invalid endpoint'});
- const permitted=new Set(['query','page','sort_by','with_genres','append_to_response']);
+ const permitted=new Set(['query','page','sort_by','with_genres','with_origin_country','first_air_date.lte','first_air_date_year','primary_release_year','language','include_image_language','append_to_response']);
  for(const [k,v] of Object.entries(params)) {
   if(!permitted.has(k)||typeof v!=='string'||v.length>250) return res.status(400).json({error:'Invalid parameter'});
   if(k==='page' && (!/^\d{1,3}$/.test(v)||+v<1||+v>500)) return res.status(400).json({error:'Invalid page'});

@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const base = (process.env.SITE_URL || 'https://nontongratis.vercel.app').replace(/\/$/,'');
+const base = (process.env.SITE_URL || 'https://nonton-gratis-film.vercel.app').replace(/\/$/,'');
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const slug = s => String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100) || 'detail';
 module.exports = async (req,res) => {
@@ -24,6 +24,11 @@ module.exports = async (req,res) => {
    .replace(/<meta property="og:description"[^>]*>/,`<meta property="og:description" content="${esc(desc)}">`)
    .replace(/<meta property="og:url"[^>]*>/,`<meta property="og:url" content="${esc(url)}">`)
    .replace(/<link rel="stylesheet" href="style.css"/, '<link rel="stylesheet" href="/style.css"');
+  const image=d.backdrop_path?`https://image.tmdb.org/t/p/w1280${d.backdrop_path}`:`${base}/logo.png`;
+  html=html.replace(/<meta property="og:image"[^>]*>/,`<meta property="og:image" content="${image}">`)
+   .replace(/<meta name="twitter:title"[^>]*>/,`<meta name="twitter:title" content="${esc(title)}">`)
+   .replace(/<meta name="twitter:description"[^>]*>/,`<meta name="twitter:description" content="${esc(desc)}">`)
+   .replace(/<meta name="twitter:image"[^>]*>/,`<meta name="twitter:image" content="${image}">`);
   // All relative assets must resolve from the site root on nested URLs.
   html=html.replace('<head>','<head><base href="/">');
   const schema={'@context':'https://schema.org','@type':type==='movie'?'Movie':'TVSeries',name,description:d.overview||'',url};

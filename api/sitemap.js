@@ -1,4 +1,4 @@
-const base=(process.env.SITE_URL || 'https://nontongratis.vercel.app').replace(/\/$/,'');
+const base=(process.env.SITE_URL || 'https://nonton-gratis-film.vercel.app').replace(/\/$/,'');
 const slug=s=>String(s).toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,100)||'detail';
 module.exports=async(req,res)=>{
  if(!process.env.TMDB_API_KEY) return res.status(503).send('TMDB_API_KEY not configured');

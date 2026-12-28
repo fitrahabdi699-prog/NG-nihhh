@@ -10,7 +10,7 @@
   <link rel="shortcut icon" href="./logo.png">
   <link rel="apple-touch-icon" href="./logo.png">
   <!-- SEO -->
-  <link rel="canonical" href="https://nontongratis.vercel.app/">
+  <link rel="canonical" href="https://nonton-gratis-film.vercel.app/">
   <meta name="description" content="NG Nonton - Streaming Film dan Series online dengan tampilan modern dan mudah digunakan.">
   <meta name="keywords" content="NG Nonton, Nonton Gratis, Film Online, Series Online, Streaming Film, Streaming Series">
   <meta name="author" content="NG Nonton">
@@ -18,29 +18,30 @@
   <!-- Open Graph -->
   <meta property="og:title" content="NG Nonton — Streaming Film & Series">
   <meta property="og:description" content="Streaming Film dan Series online dengan tampilan modern dan mudah digunakan.">
-  <meta property="og:image" content="https://nontongratis.vercel.app/logo.png">
-  <meta property="og:url" content="https://nontongratis.vercel.app/">
+  <meta property="og:image" content="https://nonton-gratis-film.vercel.app/logo.png">
+  <meta property="og:url" content="https://nonton-gratis-film.vercel.app/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="NG Nonton">
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NG Nonton — Streaming Film & Series">
   <meta name="twitter:description" content="Streaming Film dan Series online dengan tampilan modern dan mudah digunakan.">
-  <meta name="twitter:image" content="https://nontongratis.vercel.app/logo.png">
+  <meta name="twitter:image" content="https://nonton-gratis-film.vercel.app/logo.png">
   <!-- Structured Data -->
   <script type="application/ld+json">
   {
     "@context":"https://schema.org",
     "@type":"WebSite",
     "name":"NG Nonton",
-    "url":"https://nontongratis.vercel.app/",
-    "image":"https://nontongratis.vercel.app/logo.png"
+    "url":"https://nonton-gratis-film.vercel.app/",
+    "image":"https://nonton-gratis-film.vercel.app/logo.png"
   }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/cinema.css" />
 </head>
 <body>
 
@@ -52,12 +53,12 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
         </span>
 <span class="logo-ng">NG</span>
-<span class="logo-nonton">FILM & SERIES</span>
+<span class="logo-nonton">NONTON</span>
       </a>
       <div class="nav-links">
         <a href="#" onclick="showHome()" class="nav-link active" id="navHome">Beranda</a>
         <a href="#" onclick="showCategory('movie')" class="nav-link" id="navMovies">Film</a>
-        <a href="#" onclick="showCategory('tv')" class="nav-link" id="navSeries">Series</a>
+        <a href="#" onclick="showCategory('tv')" class="nav-link" id="navSeries">Serial TV</a>
         <a href="#" onclick="showWatchlist()" class="nav-link" id="navWatchlist">Watchlist</a>
       </div>
       <div class="nav-right">
@@ -123,7 +124,7 @@
               <div class="row-icon">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
               </div>
-              <h2 class="row-title">Film Trending</h2>
+              <h2 class="row-title">Sedang Populer</h2>
             </div>
             <a href="#" onclick="showCategory('movie')" class="see-all">Lihat Semua <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           </div>
@@ -136,7 +137,7 @@
               <div class="row-icon row-icon--blue">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><path d="M17 2l-5 5-5-5"/></svg>
               </div>
-              <h2 class="row-title">Series Populer</h2>
+              <h2 class="row-title">Serial TV Populer</h2>
             </div>
             <a href="#" onclick="showCategory('tv')" class="see-all">Lihat Semua <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           </div>
@@ -149,7 +150,7 @@
               <div class="row-icon row-icon--gold">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
               </div>
-              <h2 class="row-title">Rating Tertinggi</h2>
+              <h2 class="row-title">Rekomendasi Film</h2>
             </div>
             <a href="#" onclick="showCategory('movie')" class="see-all">Lihat Semua <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           </div>
@@ -162,7 +163,7 @@
               <div class="row-icon row-icon--green">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
-              <h2 class="row-title">Rilis Terbaru</h2>
+              <h2 class="row-title">Film Terbaru</h2>
             </div>
             <a href="#" onclick="showCategory('movie')" class="see-all">Lihat Semua <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           </div>
@@ -434,5 +435,6 @@
   </script>
   <script src="app.js"></script>
   <script src="/seo.js"></script>
+  <script src="/ui.js"></script>
 </body>
 </html>
