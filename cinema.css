@@ -188,3 +188,7 @@ body:has(.modal.open) .x-bottom{display:none}
 .x-bottom button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
 .x-bottom svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
 .footer a{color:inherit}
+
+/* Kunci lebar halaman: tidak bisa digeser ke samping di HP maupun desktop */
+html,body{max-width:100%;overflow-x:clip}
+.page,.content-section,.row-section,.x-promo{min-width:0;max-width:100%}

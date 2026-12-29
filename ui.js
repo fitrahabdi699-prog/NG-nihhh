@@ -71,29 +71,18 @@ document.addEventListener('DOMContentLoaded', () => {
     io.unobserve(e.target); load(...e.target.job);
   }), { rootMargin: '300px' });
   const home = document.querySelector('#homePage .content-section');
-  const addRow = (title) => {
+  [['Anime Terbaru', 'tv', 'with_genres=16&with_origin_country=JP&sort_by=first_air_date.desc'],
+   ['Film Korea', 'movie', 'with_origin_country=KR'],
+   ['Film Indonesia', 'movie', 'with_origin_country=ID'],
+   ['Film Barat', 'movie', 'with_origin_country=US'],
+   ['Film Jepang', 'movie', 'with_origin_country=JP'],
+   ['Film India', 'movie', 'with_origin_country=IN'],
+   ['Film Thailand', 'movie', 'with_origin_country=TH']
+  ].forEach(([title, type, query]) => {
     const s = el('div', 'row-section'), h = el('div', 'row-header'), row = el('div', 'cards-slider');
     h.append(el('h2', 'row-title', title)); s.append(h, row); home.append(s);
-    return { s, row };
-  };
-  const anime = addRow('Anime Terbaru');
-  anime.s.job = [anime.row, 'tv', 'with_genres=16&with_origin_country=JP&sort_by=first_air_date.desc&first_air_date.lte=' + new Date().toISOString().slice(0, 10)];
-  io.observe(anime.s);
-  // Satu baris film per negara dengan tab
-  const world = addRow('Film per Negara'), tabs = el('div', 'x-tabs');
-  world.row.before(tabs);
-  let box = world.row;
-  const pick = (code, b) => {
-    tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    const next = el('div', 'cards-slider'); box.replaceWith(next); box = next;
-    load(next, 'movie', 'with_origin_country=' + code);
-  };
-  [['KR', 'Korea'], ['ID', 'Indonesia'], ['US', 'Barat'], ['JP', 'Jepang'], ['IN', 'India'], ['TH', 'Thailand']].forEach(([code, name]) => {
-    const b = el('button', '', name); b.type = 'button'; b.onclick = () => pick(code, b); tabs.append(b);
+    s.job = [row, type, query]; io.observe(s);
   });
-  world.s.job = [world.row, 'movie', 'with_origin_country=KR'];
-  tabs.firstChild.className = 'on';
-  io.observe(world.s);
 });
 
 // Fitur tambahan: membungkus fungsi app.js tanpa mengubah filenya.
@@ -110,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let anime = false;
   const year = make('select', { ariaLabel: 'Tahun' }), country = make('select', { ariaLabel: 'Negara' });
   year.add(new Option('Semua Tahun', ''));
-  for (let y = new Date().getFullYear(); y >= 1980; y--) year.add(new Option(y, y));
+  for (let y = new Date().getFullYear() + 3; y >= 1980; y--) year.add(new Option(y, y));
   [['', 'Semua Negara'], ['ID', 'Indonesia'], ['KR', 'Korea'], ['US', 'Amerika'], ['JP', 'Jepang'], ['IN', 'India'], ['TH', 'Thailand']]
     .forEach(([v, t]) => country.add(new Option(t, v)));
   for (const s of [year, country]) {

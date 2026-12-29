@@ -34,7 +34,6 @@ module.exports = async (req,res) => {
   if(newest && /(release|air)_date\.desc$/.test(params.sort_by||'')) {
    const field=newest[1]==='movie'?'primary_release_date':'first_air_date';
    url.searchParams.set('sort_by',field+'.desc');
-   url.searchParams.set(field+'.lte',new Date().toISOString().slice(0,10));
   }
   const r=await fetch(url,{signal:AbortSignal.timeout(10000)});
   if(!r.ok) return res.status(r.status===404?404:r.status===429?429:502).json({error:'Upstream unavailable'});
