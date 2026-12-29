@@ -298,7 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (wide && !navigator.connection?.saveData) timer = setTimeout(async () => {
       try {
         const key = await trailer(type, item.id);
-        if (!key || heroItems[heroIndex] !== item || currentPage !== 'home' || document.querySelector('.modal.open') || scrollY > 200) return;
+        if (!key || heroItems[heroIndex] !== item || !$('homePage').classList.contains('active') || document.querySelector('.modal.open') || scrollY > 200) return;
         stop(); video = frame(key, '&mute=1&controls=0'); video.className = 'x-hero-video';
         $('heroBg').after(video);
       } catch { /* gambar tetap tampil */ }
@@ -383,4 +383,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const d = e.changedTouches[0].clientX - x, n = Math.min(heroItems.length, 6);
     if (Math.abs(d) > 50 && n) goHero((heroIndex + (d < 0 ? 1 : -1) + n) % n);
   }, { passive: true });
+})();
+
+// Slider banner
+(() => {
+  const track = document.querySelector('.x-track'), dots = document.querySelector('.x-dots');
+  if (!track) return;
+  const slides = [...track.children];
+  const at = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
+  const go = i => track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+  slides.forEach((slide, i) => {
+    const dot = Object.assign(document.createElement('button'), { type: 'button', ariaLabel: 'Banner ' + (i + 1), onclick: () => go(i) });
+    dots.append(dot);
+    if (slide.dataset.go) slide.onclick = e => { e.preventDefault(); window.showCategory(slide.dataset.go); scrollTo({ top: 0 }); };
+  });
+  const paint = () => [...dots.children].forEach((d, i) => d.classList.toggle('on', i === at()));
+  track.addEventListener('scroll', paint, { passive: true }); paint();
+  let hold = 0;
+  for (const type of ['pointerdown', 'touchstart', 'focusin', 'mousemove']) track.addEventListener(type, () => { hold = Date.now(); }, { passive: true });
+  if (matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+    setInterval(() => { if (!document.hidden && track.clientWidth && Date.now() - hold > 8000) go((at() + 1) % slides.length); }, 5000);
+  }
 })();
