@@ -405,3 +405,10 @@ document.addEventListener('DOMContentLoaded', () => {
     setInterval(() => { if (!document.hidden && track.clientWidth && Date.now() - hold > 8000) go((at() + 1) % slides.length); }, 5000);
   }
 })();
+
+// Sembunyikan sinopsis kosong di hero
+(() => {
+  const desc = document.getElementById('heroDesc');
+  const check = () => { desc.hidden = desc.textContent === 'Deskripsi tidak tersedia.'; };
+  new MutationObserver(check).observe(desc, { childList: true }); check();
+})();
