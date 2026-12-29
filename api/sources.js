@@ -18,6 +18,34 @@ const STREAM_SOURCES = {
   ]
 };
 
+// Additional configured sources; existing six remain in their original order.
+STREAM_SOURCES.movie.push(
+ {name:'Sumber 7',url:id=>`https://player.cinezo.live/embed/movie/${id}`},
+ {name:'Sumber 8',url:id=>`https://111movies.net/movie/${id}`},
+ {name:'Sumber 9',url:id=>`https://vidbolt.xyz/movie/${id}`},
+ {name:'Sumber 10',url:id=>`https://vidcore.org/embed/movie/${id}`},
+ {name:'Sumber 11',url:id=>`https://vidnest.pro/movie/${id}`},
+ {name:'Sumber 12',url:id=>`https://vidup.to/movie/${id}`},
+ {name:'Sumber 13',url:id=>`https://cinemaos.tech/player/${id}`}
+);
+STREAM_SOURCES.tv.push(
+ {name:'Sumber 7',url:(id,s,e)=>`https://player.cinezo.live/embed/tv/${id}/${s}/${e}`},
+ {name:'Sumber 8',url:(id,s,e)=>`https://111movies.net/tv/${id}/${s}/${e}`},
+ {name:'Sumber 9',url:(id,s,e)=>`https://vidbolt.xyz/tv/${id}/${s}/${e}`},
+ {name:'Sumber 10',url:(id,s,e)=>`https://vidcore.org/embed/tv/${id}/${s}/${e}`},
+ {name:'Sumber 11',url:(id,s,e)=>`https://vidnest.pro/tv/${id}/${s}/${e}`},
+ {name:'Sumber 12',url:(id,s,e)=>`https://vidup.to/tv/${id}/${s}/${e}`},
+ {name:'Sumber 13',url:(id,s,e)=>`https://cinemaos.tech/player/${id}/${s}/${e}`}
+);
+
+// Additional source requested; keep existing sources and numbering unchanged.
+STREAM_SOURCES.movie.push(
+ {name:'Sumber 14',url:id=>`https://vidsrc.to/embed/movie/${id}`}
+);
+STREAM_SOURCES.tv.push(
+ {name:'Sumber 14',url:(id,s,e)=>`https://vidsrc.to/embed/tv/${id}/${s}/${e}`}
+);
+
 
 module.exports = (req,res) => {
  res.setHeader('Cache-Control','no-store');
@@ -25,8 +53,8 @@ module.exports = (req,res) => {
  if(req.method!=='GET') return res.status(405).json({error:'Method not allowed'});
  const {type,id,season,episode,index}=req.query;
  const num=(v,max)=>typeof v==='string' && /^\d+$/.test(v) && Number(v)>0 && Number(v)<=max;
- if(!['movie','tv'].includes(type)||!num(id,9999999999)||typeof index!=='string'||!/^[0-5]$/.test(index)) return res.status(400).json({error:'Invalid request'});
+ if(!['movie','tv'].includes(type)||!num(id,9999999999)||typeof index!=='string'||!/^\d+$/.test(index)||Number(index)>=STREAM_SOURCES[type].length) return res.status(400).json({error:'Invalid request'});
  if(type==='tv'&&(!num(season,9999)||!num(episode,9999))) return res.status(400).json({error:'Invalid episode'});
  const src=STREAM_SOURCES[type][Number(index)];
- return res.status(200).json({name:src.name,url:type==='tv'?src.url(id,season,episode):src.url(id)});
+ return res.status(200).json({name:`Sumber ${Number(index)+1}`,url:type==='tv'?src.url(id,season,episode):src.url(id)});
 };

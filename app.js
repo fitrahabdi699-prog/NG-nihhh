@@ -9,7 +9,7 @@ const TMDB_LANG = 'id-ID';
 
 // ===== PLAYER SOURCES (3 sumber, disembunyikan dari user) =====
 // Source URLs are resolved by the server; playback URLs remain visible in Network.
-const STREAM_SOURCES = {movie: ['Sumber 1','Sumber 2','Sumber 3','Sumber 4','Sumber 5','Sumber 6'], tv: ['Sumber 1','Sumber 2','Sumber 3','Sumber 4','Sumber 5','Sumber 6']};
+const STREAM_SOURCES = {movie: Array.from({length:13}, (_, i) => `Sumber ${i+1}`), tv: Array.from({length:13}, (_, i) => `Sumber ${i+1}`)};
 // Pesan status saat mencari sumber
 const SOURCE_STATUS_MSGS = [
   'Sedang memilih sumber terbaik...',

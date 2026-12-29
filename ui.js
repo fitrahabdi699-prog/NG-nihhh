@@ -12,10 +12,12 @@ document.addEventListener('DOMContentLoaded', () => {
    ['Cari', () => { if (!document.querySelector('.nav-inner.search-open')) call('toggleMobileSearch'); document.getElementById('searchInput').focus(); }],
    ['Film', () => call('showCategory', 'movie')],
    ['Serial', () => call('showCategory', 'tv')],
-   ['Favorit', () => call('showWatchlist')]
+   ['Watchlist', () => call('showWatchlist')]
   ].forEach(([label, go], i) => {
     const b = document.createElement('button');
-    b.type = 'button'; b.textContent = label; if (!i) b.className = 'on';
+    b.type = 'button';
+    const icons = ['M3 11l9-8 9 8v10H3z', 'M11 4a7 7 0 100 14 7 7 0 000-14zm5 12l5 5', 'M3 5h18v14H3zM8 5v14M16 5v14', 'M3 7h18v13H3zM8 3l4 4 4-4', 'M6 3h12v18l-6-4-6 4z'];
+    b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[i]}"/></svg>${label}`; if (!i) b.className = 'on';
     b.onclick = () => {
       bar.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
       go(); if (label !== 'Cari') scrollTo({ top: 0 });
@@ -23,6 +25,14 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.append(b);
   });
   document.body.append(bar);
+  // Sorot menu bawah mengikuti halaman aktif
+  const sync = () => {
+    const id = document.querySelector('.page.active')?.id;
+    const i = id === 'homePage' ? 0 : id === 'searchPage' ? 1 : id === 'watchlistPage' ? 4
+      : document.getElementById('navSeries').classList.contains('active') ? 3 : 2;
+    [...bar.children].forEach((b, n) => b.classList.toggle('on', n === i));
+  };
+  document.querySelectorAll('.page').forEach(p => new MutationObserver(() => setTimeout(sync)).observe(p, { attributes: true, attributeFilter: ['class'] }));
 
   const el = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls, textContent: text || '' });
   function card(x, type) {
@@ -61,18 +71,29 @@ document.addEventListener('DOMContentLoaded', () => {
     io.unobserve(e.target); load(...e.target.job);
   }), { rootMargin: '300px' });
   const home = document.querySelector('#homePage .content-section');
-  [['Anime Terbaru', 'tv', 'with_genres=16&with_origin_country=JP&sort_by=first_air_date.desc&first_air_date.lte=' + new Date().toISOString().slice(0, 10)],
-   ['Film Korea', 'movie', 'with_origin_country=KR'],
-   ['Film Indonesia', 'movie', 'with_origin_country=ID'],
-   ['Film Barat', 'movie', 'with_origin_country=US'],
-   ['Film Jepang', 'movie', 'with_origin_country=JP'],
-   ['Film India', 'movie', 'with_origin_country=IN'],
-   ['Film Thailand', 'movie', 'with_origin_country=TH']
-  ].forEach(([title, type, query]) => {
+  const addRow = (title) => {
     const s = el('div', 'row-section'), h = el('div', 'row-header'), row = el('div', 'cards-slider');
     h.append(el('h2', 'row-title', title)); s.append(h, row); home.append(s);
-    s.job = [row, type, query]; io.observe(s);
+    return { s, row };
+  };
+  const anime = addRow('Anime Terbaru');
+  anime.s.job = [anime.row, 'tv', 'with_genres=16&with_origin_country=JP&sort_by=first_air_date.desc&first_air_date.lte=' + new Date().toISOString().slice(0, 10)];
+  io.observe(anime.s);
+  // Satu baris film per negara dengan tab
+  const world = addRow('Film per Negara'), tabs = el('div', 'x-tabs');
+  world.row.before(tabs);
+  let box = world.row;
+  const pick = (code, b) => {
+    tabs.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    const next = el('div', 'cards-slider'); box.replaceWith(next); box = next;
+    load(next, 'movie', 'with_origin_country=' + code);
+  };
+  [['KR', 'Korea'], ['ID', 'Indonesia'], ['US', 'Barat'], ['JP', 'Jepang'], ['IN', 'India'], ['TH', 'Thailand']].forEach(([code, name]) => {
+    const b = el('button', '', name); b.type = 'button'; b.onclick = () => pick(code, b); tabs.append(b);
   });
+  world.s.job = [world.row, 'movie', 'with_origin_country=KR'];
+  tabs.firstChild.className = 'on';
+  io.observe(world.s);
 });
 
 // Fitur tambahan: membungkus fungsi app.js tanpa mengubah filenya.
@@ -154,8 +175,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const detailOriginal = window.openDetail;
   const extra = make('div', {});
   $('modalCast').after(extra);
+  const facts = make('div', {});
+  $('modalOverview').after(facts);
   window.openDetail = async (id, type) => {
-    extra.replaceChildren();
+    extra.replaceChildren(); facts.replaceChildren();
     const done = detailOriginal(id, type);
     try {
       const [d, rec] = await Promise.all([api(`/${type}/${id}`), api(`/${type}/${id}/recommendations`)]);
@@ -167,8 +190,8 @@ document.addEventListener('DOMContentLoaded', () => {
         d.status && 'Status: ' + d.status].filter(Boolean);
       const row = make('div', { className: 'cards-slider' });
       row.innerHTML = rec.results.slice(0, 12).map(x => createCard(x, type)).join('');
-      extra.replaceChildren(...info.map(t => make('p', { className: 'card-meta', textContent: t })),
-        ...(row.children.length ? [make('h3', { className: 'section-label', textContent: 'Rekomendasi terkait' }), row] : []));
+      facts.replaceChildren(...info.map(t => make('p', { className: 'card-meta', textContent: t })));
+      extra.replaceChildren(...(row.children.length ? [make('h3', { className: 'section-label', textContent: 'Rekomendasi terkait' }), row] : []));
     } catch { /* info tambahan opsional; detail utama tetap tampil */ }
     return done;
   };
@@ -184,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
   $('heroSection').querySelector('.hero-actions').append(fav);
   const paint = item => {
     const type = item.media_type || (item.title ? 'movie' : 'tv');
-    fav.textContent = isInWatchlist(item.id, type) ? 'Tersimpan' : 'Favorit';
+    fav.textContent = isInWatchlist(item.id, type) ? 'Di Watchlist' : '+ Watchlist';
     return type;
   };
   const renderOriginal = window.renderHeroItem;
@@ -313,6 +336,9 @@ document.addEventListener('DOMContentLoaded', () => {
   new MutationObserver(() => { if (document.querySelector('.modal.open')) stop(); })
     .observe(document.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
 
+  new MutationObserver(() => { if (!$('homePage').classList.contains('active')) stop(); })
+    .observe($('homePage'), { attributes: true, attributeFilter: ['class'] });
+
   // Top 10
   const top = make('div', { className: 'row-section' }), head = make('div', { className: 'row-header' }),
     row = make('div', { className: 'cards-slider x-top' });
@@ -411,4 +437,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const desc = document.getElementById('heroDesc');
   const check = () => { desc.hidden = desc.textContent === 'Deskripsi tidak tersedia.'; };
   new MutationObserver(check).observe(desc, { childList: true }); check();
+})();
+
+// Sembunyikan "Layar penuh" di perangkat yang tidak mendukungnya
+(() => {
+  const m = document.getElementById('playerModal');
+  if (!m.requestFullscreen && !m.webkitRequestFullscreen) document.getElementById('fsBtn').hidden = true;
 })();
