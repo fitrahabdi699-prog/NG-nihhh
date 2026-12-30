@@ -46,8 +46,12 @@ STREAM_SOURCES.tv.push(
  {name:'Sumber 14',url:(id,s,e)=>`https://vidsrc.to/embed/tv/${id}/${s}/${e}`}
 );
 
+// Dailymotion is resolved dynamically by /api/dailymotion.
+STREAM_SOURCES.movie.unshift({name:'Dailymotion'});
+STREAM_SOURCES.tv.unshift({name:'Dailymotion'});
 
-module.exports = (req,res) => {
+
+module.exports = async (req,res) => {
  res.setHeader('Cache-Control','no-store');
  res.setHeader('X-Content-Type-Options','nosniff');
  if(req.method!=='GET') return res.status(405).json({error:'Method not allowed'});
@@ -56,5 +60,8 @@ module.exports = (req,res) => {
  if(!['movie','tv'].includes(type)||!num(id,9999999999)||typeof index!=='string'||!/^\d+$/.test(index)||Number(index)>=STREAM_SOURCES[type].length) return res.status(400).json({error:'Invalid request'});
  if(type==='tv'&&(!num(season,9999)||!num(episode,9999))) return res.status(400).json({error:'Invalid episode'});
  const src=STREAM_SOURCES[type][Number(index)];
- return res.status(200).json({name:`Sumber ${Number(index)+1}`,url:type==='tv'?src.url(id,season,episode):src.url(id)});
+ if(Number(index)===0) return require('./dailymotion')(req,res);
+ const url = type==='tv'?src.url(id,season,episode):src.url(id);
+ if (!url) return res.status(404).json({error:'Source not configured for this title'});
+ return res.status(200).json({name:`Sumber ${Number(index)+1}`,url});
 };

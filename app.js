@@ -9,7 +9,7 @@ const TMDB_LANG = 'id-ID';
 
 // ===== PLAYER SOURCES (3 sumber, disembunyikan dari user) =====
 // Source URLs are resolved by the server; playback URLs remain visible in Network.
-const STREAM_SOURCES = {movie: Array.from({length:13}, (_, i) => `Sumber ${i+1}`), tv: Array.from({length:13}, (_, i) => `Sumber ${i+1}`)};
+const STREAM_SOURCES = {movie: Array.from({length:15}, (_, i) => `Sumber ${i+1}`), tv: Array.from({length:15}, (_, i) => `Sumber ${i+1}`)};
 // Pesan status saat mencari sumber
 const SOURCE_STATUS_MSGS = [
   'Sedang memilih sumber terbaik...',
@@ -510,6 +510,14 @@ async function loadSourceAuto(id, type, season, episode, idx) {
   try {
     const params = new URLSearchParams({type, id:String(id), season:String(season), episode:String(episode), index:String(idx)});
     const response = await fetch('/api/sources?' + params, {signal:AbortSignal.timeout(10000)});
+    if (response.status === 404 && idx === 0) {
+      if (requestVersion === sourceRequestVersion) {
+        playerSourceIndex = 1;
+        updateSourceBar(1);
+        return loadSourceAuto(id, type, season, episode, 1);
+      }
+      return;
+    }
     if (!response.ok) throw new Error('Source unavailable');
     const data = await response.json();
     if (requestVersion !== sourceRequestVersion || !document.getElementById('playerModal').classList.contains('open')) return;
